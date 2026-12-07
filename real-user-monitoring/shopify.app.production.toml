@@ -1,0 +1,29 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "641c4c653030ad1ca22a93c05d957568"
+application_url = "https://marketplace.raygun.com/external/shopify/connect/rum"
+embedded = false
+name = "Raygun Real User Monitoring"
+handle = "raygun-rum"
+
+[pos]
+embedded = false
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = ""
+
+[auth]
+redirect_urls = [
+  "https://marketplace.raygun.com/external/shopify/redirect/rum"
+]
+
+[webhooks]
+api_version = "2023-10"
+
+  [[webhooks.subscriptions]]
+  uri = "https://marketplace.raygun.com/shopify/webhook/rum"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[network_access]
+allowed_sources = ["https://cdn.raygun.io", "https://api.raygun.io"]

@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "242392a59ff87b609c4027eee44772c7"
+name = "Raygun Crash Reporting"
+application_url = "https://marketplace.raygun.com/external/shopify/connect/crashreporting"
+embedded = false
+
+[webhooks]
+api_version = "2023-10"
+
+  [[webhooks.subscriptions]]
+  uri = "https://marketplace.raygun.com/shopify/webhook/crashreporting"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+
+[pos]
+embedded = false
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = ""
+
+[auth]
+redirect_urls = [
+  "https://marketplace.raygun.com/external/shopify/redirect/crashreporting"
+]
+
+[network_access]
+allowed_sources = ["https://cdn.raygun.io", "https://api.raygun.io"]
