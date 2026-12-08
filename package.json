@@ -1,0 +1,12 @@
+{
+  "name": "raygun4shopify-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "liquidjs": "10.31.0",
+    "parse5": "8.1.1"
+  }
+}

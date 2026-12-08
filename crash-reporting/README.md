@@ -1,42 +1,31 @@
 # Raygun Crash Reporting for Shopify
 
-## Getting started
+Capture storefront JavaScript errors with a Shopify theme app embed.
 
-### Requirements
+See the [repository guide](../README.md) for prerequisites, authentication, releases and the Beta test checklist. Run all CLI commands for this app from this directory, with an explicit `--config beta` or `--config production`.
 
-1. You must [download and install Node.js](https://nodejs.org/en/download/) if you don't already have it (version 18+)
-2. You must [create a Shopify partner account](https://partners.shopify.com/signup) if you don’t have one.
-3. You must create a store for testing if you don't have one, either a [development store](https://help.shopify.com/en/partners/dashboard/development-stores#create-a-development-store) or a [Shopify Plus sandbox store](https://help.shopify.com/en/partners/dashboard/managing-stores/plus-sandbox-store).
+## Source and configuration
 
-#### Local Development
+| Environment | Manifest | Extension source |
+| --- | --- | --- |
+| Beta | `shopify.app.beta.toml` | `extensions-beta/raygun-crash-reporting/` |
+| Production | `shopify.app.production.toml` | `extensions/raygun-crash-reporting/` |
 
-[The Shopify CLI](https://shopify.dev/docs/apps/tools/cli) connects to an app in your Partners dashboard. It provides environment variables and runs commands in parallel..
+Beta preserves its older released behavior: third-party errors are always ignored. Production exposes an **Ignore Third-Party Errors** checkbox, enabled by default. Keep this distinction during configuration-only releases.
 
-You can develop locally using your preferred package manager. Run one of the following commands from the root of your app.
+## Embed settings
 
-Using yarn:
+- **API Key:** optional override of `shop.metafields.raygun.apikey`. This is a Raygun ingestion key, not a Shopify access token.
+- **Ignore Third-Party Errors:** production only. Disable when deliberately testing errors that would otherwise be filtered.
 
-```shell
-yarn dev
+Enable and save the embed in the theme editor, then test on the actual storefront. Crash Reporting is not enabled by this embed in design mode.
+
+## Local validation
+
+```powershell
+bun install --frozen-lockfile
+bun run shopify app build --config beta
+bun run shopify app build --config production
 ```
 
-Using npm:
-
-```shell
-npm run dev
-```
-
-Using pnpm:
-
-```shell
-pnpm run dev
-```
-
-Open the URL generated in your console. Once you grant permission to the app, you can start development (such as generating extensions).
-
-## Developer resources
-
-- [Introduction to Shopify apps](https://shopify.dev/docs/apps/getting-started)
-- [App authentication](https://shopify.dev/docs/apps/auth)
-- [Shopify CLI](https://shopify.dev/docs/apps/tools/cli)
-- [Shopify API Library documentation](https://github.com/Shopify/shopify-api-js#readme)
+These builds validate local source; they do not demonstrate successful telemetry delivery. Complete the [storefront checklist](../docs/How%20to%20test%20Shopify%20apps.md#storefront-checklist) after releasing to Beta.

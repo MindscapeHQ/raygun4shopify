@@ -1,42 +1,25 @@
 # Raygun Real User Monitoring for Shopify
 
-## Getting started
+Measure storefront sessions and performance with a Shopify theme app embed.
 
-### Requirements
+See the [repository guide](../README.md) for prerequisites, authentication, releases and the Beta test checklist. Run all CLI commands for this app from this directory, with an explicit `--config beta` or `--config production`.
 
-1. You must [download and install Node.js](https://nodejs.org/en/download/) if you don't already have it (version 18+)
-2. You must [create a Shopify partner account](https://partners.shopify.com/signup) if you don’t have one.
-3. You must create a store for testing if you don't have one, either a [development store](https://help.shopify.com/en/partners/dashboard/development-stores#create-a-development-store) or a [Shopify Plus sandbox store](https://help.shopify.com/en/partners/dashboard/managing-stores/plus-sandbox-store).
+## Source and configuration
 
-#### Local Development
+Both `shopify.app.beta.toml` and `shopify.app.production.toml` use `extensions/raygun-rum/`. The app identities and backend URLs differ; selecting the correct configuration matters even though the extension source is shared.
 
-[The Shopify CLI](https://shopify.dev/docs/apps/tools/cli) connects to an app in your Partners dashboard. It provides environment variables and runs commands in parallel..
+## Embed settings
 
-You can develop locally using your preferred package manager. Run one of the following commands from the root of your app.
+- **API Key:** optional override of `shop.metafields.raygun.apikey`. This is a Raygun ingestion key, not a Shopify access token.
 
-Using yarn:
+Enable and save the embed in the theme editor, then test on the actual storefront. RUM is not enabled by this embed in design mode. With Crash Reporting also enabled, both embeds share a global SDK: verify the intended API-key routing rather than assuming each override is independent.
 
-```shell
-yarn dev
+## Local validation
+
+```powershell
+bun install --frozen-lockfile
+bun run shopify app build --config beta
+bun run shopify app build --config production
 ```
 
-Using npm:
-
-```shell
-npm run dev
-```
-
-Using pnpm:
-
-```shell
-pnpm run dev
-```
-
-Open the URL generated in your console. Once you grant permission to the app, you can start development (such as generating extensions).
-
-## Developer resources
-
-- [Introduction to Shopify apps](https://shopify.dev/docs/apps/getting-started)
-- [App authentication](https://shopify.dev/docs/apps/auth)
-- [Shopify CLI](https://shopify.dev/docs/apps/tools/cli)
-- [Shopify API Library documentation](https://github.com/Shopify/shopify-api-js#readme)
+These builds validate local source; they do not demonstrate successful telemetry delivery. Complete the [storefront checklist](../docs/How%20to%20test%20Shopify%20apps.md#storefront-checklist) after releasing to Beta.
