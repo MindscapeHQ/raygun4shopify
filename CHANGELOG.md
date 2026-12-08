@@ -6,7 +6,19 @@ Shopify versions use `MAJOR.MINOR.PATCH` without environment suffixes. Release a
 
 ## Unreleased
 
-No additional changes recorded after `1.2.0`. Production rollout of `1.2.0` remains pending.
+No additional changes recorded after `1.2.1`.
+
+## 1.2.1
+
+### Release status
+
+- **Raygun Crash Reporting, production:** released by the operator and independently verified active through Shopify. The original extension registration is retained, both allowed sources are configured, and live Liquid matches the corrected source. Exact release date was not recorded.
+- Beta remains on `1.2.0`; this production-specific identity correction does not change the Liquid source. RUM remains on `1.2.0`.
+
+### Fixed
+
+- Correct the Crash Reporting production extension UID to `raygun-crash-reporting-extension`, matching the existing live registration. Beta retains its separate `raygun-crash-reporting` UID.
+- The incorrect Crash Reporting production `1.2.0` draft remains unreleased and must not be released: it replaces the live extension instead of updating it. The corrected `1.2.1` updates the original registration.
 
 ## 1.2.0
 
@@ -16,10 +28,10 @@ No additional changes recorded after `1.2.0`. Production rollout of `1.2.0` rema
 | --- | --- | --- | --- |
 | Raygun Crash Reporting - Beta | Beta | Released, operator-confirmed | 2026-12-07 |
 | Raygun RUM - Beta | Beta | Released, operator-confirmed | 2026-12-07 |
-| Raygun Crash Reporting | Production | Not released | Pending |
-| Raygun Real User Monitoring | Production | Not released | Pending |
+| Raygun Crash Reporting | Production | Incorrect draft; do not release. Use `1.2.1` above | Not released |
+| Raygun Real User Monitoring | Production | Released, independently verified active | Not recorded |
 
-End-to-end Beta installation and storefront testing remain pending. Local regression tests and all four explicit-configuration builds passed before release; these do not establish successful live installation or telemetry delivery. The Raygun .NET backend is deployed separately.
+Both Beta apps installed successfully and callbacks completed, as confirmed by the operator. Live CR error delivery and full RUM telemetry validation remain unverified. Local regression tests and all four explicit-configuration builds passed before release; these do not establish successful telemetry delivery. The Raygun .NET backend is deployed separately.
 
 The operator released Beta from the working tree before the source changes were committed. This entry and the accompanying source are captured together in version control; the statuses above describe Shopify releases, not production rollout or backend deployment.
 
@@ -47,6 +59,6 @@ The operator released Beta from the working tree before the source changes were 
 - Released to **Raygun Crash Reporting - Beta** and **Raygun RUM - Beta** by the operator.
 - Added the CDN and ingestion API origins to the apps' allowed network sources.
 - Does **not** contain the API-key encoding fixes listed above.
-- Production rollout and end-to-end Beta storefront testing remain pending.
+- This historical Beta-only label was superseded by the numbered releases above; live telemetry validation remains outstanding.
 
 Earlier dashboard versions predate this changelog; their history has not been reconstructed.
